@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inam Ul Haq — Physics & AI Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent: #4fffb0;
+    --accent2: #7eb8ff;
+    --text: #e8e8f0;
+    --muted: #6b6b8a;
+    --card: #13131f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(78,255,176,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(78,255,176,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    z-index: 1;
+  }
+
+  .hero-content { max-width: 720px; }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 1.05;
+    margin-bottom: 28px;
+    color: #fff;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 44px;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 13px 28px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    border: 1px solid var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .stat {
+    text-align: right;
+    border-right: 2px solid var(--accent);
+    padding-right: 20px;
+  }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    color: #fff;
+    margin-bottom: 56px;
+    line-height: 1.15;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 16px;
+  }
+
+  .about-text p strong { color: var(--text); font-weight: 500; }
+
+  .about-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .highlight-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 18px 20px;
+    border-radius: 4px;
+  }
+
+  .highlight-item h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .highlight-item p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(78,255,176,0.3);
+    transform: translateY(-4px);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(78,255,176,0.08);
+    padding: 4px 10px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+
+  .project-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .project-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tech-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    background: rgba(126,184,255,0.08);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  /* EDUCATION */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -36px;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  .timeline-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .timeline-item h3 {
+    font-size: 18px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .timeline-item h4 {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+
+  .timeline-item p {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px;
+  }
+
+  .skill-group h3 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-item {
+    font-size: 13px;
+    color: var(--text);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 3px;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .contact-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .contact-text p {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s;
+    padding: 14px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .contact-link:hover {
+    color: var(--accent);
+    border-color: rgba(78,255,176,0.3);
+  }
+
+  .contact-link-icon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(78,255,176,0.08);
+    padding: 4px 8px;
+    border-radius: 3px;
+    min-width: 40px;
+    text-align: center;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0 60px;
+    max-width: calc(1200px - 120px);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 60px;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.7s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero-desc { animation-delay: 0.4s; }
+  .hero-actions { animation-delay: 0.55s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 20px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-stats { display: none; }
+    section { padding: 70px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    .divider { margin: 0 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">inam.ul.haq</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">BS Physics · PIEAS · Pakistan</div>
+    <h1>Inam<br><span>Ul Haq</span></h1>
+    <p class="hero-desc">
+      Physics graduate specializing in medical imaging AI and radiation physics. Building machine learning systems that make radiation monitoring and diagnostic imaging safer and more accurate.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-number">3.50</div>
+      <div class="stat-label">CGPA / 4.0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">#1</div>
+      <div class="stat-label">PIEAS HEC Rank</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">5+</div>
+      <div class="stat-label">ML Projects</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// 01. about</div>
+  <div class="section-title">Who I Am</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I am a <strong>BS Physics graduate from PIEAS</strong> (Pakistan Institute of Engineering & Applied Sciences), the #1 ranked engineering university in Pakistan by HEC. My work sits at the intersection of <strong>radiation physics and artificial intelligence</strong>.
+      </p>
+      <p>
+        My core research interest is applying deep learning to medical imaging and radiation dosimetry — making diagnostic systems more accurate, radiation monitoring more intelligent, and nuclear facilities safer through machine learning.
+      </p>
+      <p>
+        I completed a <strong>health physics internship at PINSTECH</strong>, working on TLD calibration and Cobalt-60 dosimetry. My final-year thesis on deep learning for medical image classification was accepted at <strong>ICARO-4</strong>, an international conference.
+      </p>
+      <p>
+        Currently pursuing MS opportunities in nuclear engineering and medical physics, with a focus on TOF-PET detector systems and edge AI for real-time radiation imaging.
+      </p>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-item">
+        <h4>ICARO-4 Publication</h4>
+        <p>Deep learning for medical image classification — CNN architecture comparison (AlexNet, ResNet, VGG16, GoogLeNet)</p>
+      </div>
+      <div class="highlight-item">
+        <h4>PINSTECH Internship</h4>
+        <p>Health physics — TLD calibration, Cobalt-60 dosimetry, reactor facility observation</p>
+      </div>
+      <div class="highlight-item">
+        <h4>USAID Scholarship</h4>
+        <p>Merit & Need-Based Scholarship recipient — top 10 provincial FSC ranking</p>
+      </div>
+      <div class="highlight-item">
+        <h4>IAEA Certified</h4>
+        <p>Radiation protection and nuclear medicine safety certifications</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// 02. projects</div>
+  <div class="section-title">Research & Projects</div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-tag">Medical Imaging · AI</div>
+      <h3>Brain Tumor MRI Classifier</h3>
+      <p>Multi-class brain tumor classification from MRI scans using ResNet-50 with multi-GPU support. Achieved high test accuracy on a curated medical imaging dataset.</p>
+      <div class="project-tech">
+        <span class="tech-badge">PyTorch</span>
+        <span class="tech-badge">ResNet-50</span>
+        <span class="tech-badge">CUDA</span>
+        <span class="tech-badge">Medical Imaging</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">CT Imaging · Deep Learning</div>
+      <h3>Low-Dose CT Denoising</h3>
+      <p>Self-directed project applying RED-CNN architecture to reduce noise in low-dose CT scans, supervised by Dr. Mohammad Ali at PIEAS. Reduces radiation dose to patients while preserving diagnostic quality.</p>
+      <div class="project-tech">
+        <span class="tech-badge">RED-CNN</span>
+        <span class="tech-badge">TensorFlow</span>
+        <span class="tech-badge">CT Physics</span>
+        <span class="tech-badge">Image Processing</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Thesis · ICARO-4</div>
+      <h3>CNN Architecture Comparison for Medical Imaging</h3>
+      <p>Final year thesis comparing multiple CNN architectures (AlexNet, GoogLeNet, ResNet variants, VGG16, SqueezeNet) for medical image classification. Accepted at ICARO-4 international conference.</p>
+      <div class="project-tech">
+        <span class="tech-badge">AlexNet</span>
+        <span class="tech-badge">GoogLeNet</span>
+        <span class="tech-badge">VGG16</span>
+        <span class="tech-badge">ResNet</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Radiation Physics · ML</div>
+      <h3>AI-Assisted Radiation Dosimetry</h3>
+      <p>Research proposal on applying machine learning to automate and improve radiation dose estimation, targeting occupational radiation protection and clinical dosimetry workflows.</p>
+      <div class="project-tech">
+        <span class="tech-badge">Dosimetry</span>
+        <span class="tech-badge">Machine Learning</span>
+        <span class="tech-badge">Radiation Physics</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">// 03. education</div>
+  <div class="section-title">Academic Background</div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-date">2020 — 2025</div>
+      <h3>BS Physics</h3>
+      <h4>PIEAS — Pakistan Institute of Engineering & Applied Sciences | HEC Rank #1</h4>
+      <p>CGPA: 3.50/4.0 · USAID Merit & Need-Based Scholarship · Specialization in Health Physics and Applied Machine Learning · Thesis accepted at ICARO-4</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2024</div>
+      <h3>Health Physics Internship</h3>
+      <h4>PINSTECH — Pakistan Institute of Nuclear Science and Technology</h4>
+      <p>TLD calibration · Cobalt-60 dosimetry · Reactor facility observation · Radiation monitoring systems</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2025 — Present</div>
+      <h3>NAVTTC ML/AI Diploma</h3>
+      <h4>Batch I, Class A1</h4>
+      <p>Applied machine learning · Deep learning · Neural networks · Computer vision</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Ongoing</div>
+      <h3>Online Certifications</h3>
+      <h4>DeepLearning.AI · IBM · Google · IAEA</h4>
+      <p>Deep Learning Specialization · Machine Learning · Radiation Protection · Nuclear Medicine Safety</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// 04. skills</div>
+  <div class="section-title">Technical Skills</div>
+  <div class="skills-grid">
+
+    <div class="skill-group">
+      <h3>Machine Learning</h3>
+      <div class="skill-list">
+        <span class="skill-item">PyTorch</span>
+        <span class="skill-item">TensorFlow</span>
+        <span class="skill-item">Keras</span>
+        <span class="skill-item">Scikit-learn</span>
+        <span class="skill-item">CNNs</span>
+        <span class="skill-item">ResNet</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Programming</h3>
+      <div class="skill-list">
+        <span class="skill-item">Python</span>
+        <span class="skill-item">NumPy</span>
+        <span class="skill-item">Pandas</span>
+        <span class="skill-item">Matplotlib</span>
+        <span class="skill-item">MATLAB</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Physics & Radiation</h3>
+      <div class="skill-list">
+        <span class="skill-item">Health Physics</span>
+        <span class="skill-item">TLD Calibration</span>
+        <span class="skill-item">Dosimetry</span>
+        <span class="skill-item">Nuclear Physics</span>
+        <span class="skill-item">Medical Imaging</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Research & Tools</h3>
+      <div class="skill-list">
+        <span class="skill-item">LaTeX</span>
+        <span class="skill-item">Git</span>
+        <span class="skill-item">Jupyter</span>
+        <span class="skill-item">Linux</span>
+        <span class="skill-item">Academic Writing</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-text">
+      <div class="section-label">// 05. contact</div>
+      <h2>Let's Connect</h2>
+      <p>Open to research collaborations, graduate opportunities, and professional discussions in medical physics and AI.</p>
+      <a href="mailto:inamabdali@gmail.com" class="btn btn-primary">Send Email</a>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:inamabdali@gmail.com" class="contact-link">
+        <span class="contact-link-icon">@</span>
+        inamabdali@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/inamulhaqhaqi" target="_blank" class="contact-link">
+        <span class="contact-link-icon">in</span>
+        linkedin.com/in/inamulhaqhaqi
+      </a>
+      <a href="https://github.com/InamUlHaq146" target="_blank" class="contact-link">
+        <span class="contact-link-icon">gh</span>
+        github.com/InamUlHaq146
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Inam Ul Haq — Built with GitHub Pages
+</footer>
+
+</body>
+</html>
